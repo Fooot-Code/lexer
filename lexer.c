@@ -36,6 +36,13 @@ void advance(Lexer* l) {
     l->readPosition++;
 }
 
+char peek(const Lexer* l) {
+    if (l->readPosition >= l->inputLen) {
+        return '\0'; // Return EOF marker if at or past input end
+    }
+    return l->input[l->readPosition];
+}
+
 int main() {
     Lexer* l = createLexer("Hello");
 
