@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "lexer.h" 
+#include <ctype.h>
 
 typedef struct SLexer {
     const char* input;
@@ -10,46 +12,84 @@ typedef struct SLexer {
     char ch;
 } Lexer;
 
-Lexer* createLexer(const char* input) {
-    size_t inputLen = strlen(input); 
-
-    Lexer* l = (Lexer*) malloc(sizeof(Lexer));
-    if (l == NULL) return NULL;
-
-    l->input = input;
-    l->inputLen = inputLen;
-    l->position = 0;
-    l->readPosition = 1; 
-    l->ch = input[0];
-
-    return l;
-}
-
 void advance(Lexer* l) {
     if (l->readPosition >= l->inputLen) {
-        l->ch = '\0'; // End of input (EOF)
+        l->ch = '\0';
     } else {
         l->ch = l->input[l->readPosition];
     }
-    
     l->position = l->readPosition;
     l->readPosition++;
 }
 
-char peek(const Lexer* l) {
+Lexer* createLexer(const char* input) {
+    Lexer* l = (Lexer*) malloc(sizeof(Lexer));
+    if (l == NULL) return NULL;
+
+    l->input = input;
+    l->inputLen = strlen(input);
+    l->position = 0;
+    l->readPosition = 0; // Start at 0 so advance reads the first char cleanly
+
+    advance(l); // Read initial character
+
+    return l;
+}
+
+char peek(const Lexer *l) {
     if (l->readPosition >= l->inputLen) {
-        return '\0'; // Return EOF marker if at or past input end
+        return '\0';
     }
     return l->input[l->readPosition];
 }
 
-int main() {
-    Lexer* l = createLexer("Hello");
+TokenType caseOperator(Lexer *l) {
+    char nextChar = peek(l);
 
-    const char* input = l->input;
-    printf("Initial char: %c\n", l->ch);
+    switch (l->ch) {
+        case '=': 
+            if (nextChar == '=') {
+                advance(l); // Consume the second '='
+                return TOKEN_EQUAL_TO;
+            }
+            return TOKEN_EQUALS;
+
+        case '!':
+            if (nextChar == '=') {
+                advance(l); // Consume the '='
+                return TOKEN_NOT_EQUAL_TO;
+            }
+            return TOKEN_UNKNOWN;
+
+        case '\0':
+            return TOKEN_EOF;
+
+        default:
+            return TOKEN_UNKNOWN;
+    }
+}
+
+TokenType caseIdentifier(Lexer *l) {
+    while (l->ch != ' ' && (isalnum(l->ch) || l->ch == '_')) {
+        
+
+    }
+}
+
+
+void lexerLoop(Lexer* l) {
+    while (l->ch != '\0') {
+        TokenType token = caseOperator(l);
+        printf("Token Type: %d\n", token);
+        advance(l);
+    }
+}
+
+int main() {
+    Lexer* l = createLexer("== != = !");
+
+    lexerLoop(l);
 
     free(l);
-
     return 0;
 }
