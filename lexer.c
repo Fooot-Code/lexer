@@ -70,10 +70,18 @@ TokenType caseOperator(Lexer *l) {
 }
 
 TokenType caseIdentifier(Lexer *l) {
-    while (l->ch != ' ' && (isalnum(l->ch) || l->ch == '_')) {
-        
-
+    char nextChar = l->input[l->readPosition];
+    char *wholeWord = (char*) malloc(sizeof(l->input));
+    int i = 0;
+    
+    while (nextChar != ' ' && (isalnum(nextChar) || nextChar == '_')) {
+        wholeWord[i++] = l->ch;
+        advance(l);
     }
+
+    free(wholeWord);
+    return TOKEN_IDENTIFIER;
+
 }
 
 

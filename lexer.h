@@ -2,6 +2,7 @@
 #define LEXER_H
 
 typedef enum {
+    TOKEN_PRINT,
     TOKEN_UNKNOWN,
     TOKEN_EOF,        
     TOKEN_IDENTIFIER,
@@ -23,5 +24,9 @@ typedef enum {
     TOKEN_NOT_EQUAL_TO,
     TOKEN_FUNCTION      
 } TokenType;
+
+char *keywords = {
+    "print"
+};
 
 #endif 
