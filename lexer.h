@@ -25,8 +25,12 @@ typedef enum {
     TOKEN_FUNCTION      
 } TokenType;
 
-char *keywords = {
+char keywords[][20] = {
     "print"
+};
+
+TokenType keywordsIdentifyers[] = {
+    TOKEN_PRINT
 };
 
 #endif 

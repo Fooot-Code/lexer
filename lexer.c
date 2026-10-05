@@ -79,22 +79,47 @@ TokenType caseIdentifier(Lexer *l) {
         advance(l);
     }
 
+    wholeWord[i] = '\0';
+
+    for (size_t i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
+        if (strcmp(keywords[i], wholeWord) == 0) {
+            free(wholeWord);
+            return keywordsIdentifyers[i];
+        }
+    }
+
     free(wholeWord);
     return TOKEN_IDENTIFIER;
 
 }
 
+int caseNumber(Lexer* l) {
+    return TOKEN_INTEGER;
+}
+
 
 void lexerLoop(Lexer* l) {
     while (l->ch != '\0') {
-        TokenType token = caseOperator(l);
+        TokenType token;
+
+        if (l->ch != ' ' && (isalnum(l->ch) || l->ch == '_')) {
+            token = caseIdentifier(l);
+
+        } else if (isdigit(l->ch)) {
+            token = caseNumber(l);
+            
+        } else {
+            token = caseOperator(l);
+        }
+
+        
         printf("Token Type: %d\n", token);
         advance(l);
     }
 }
 
 int main() {
-    Lexer* l = createLexer("== != = !");
+    Lexer* l = createLexer("print = ");
 
     lexerLoop(l);
 
