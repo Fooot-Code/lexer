@@ -3,6 +3,7 @@
 #include <string.h>
 #include "lexer.h" 
 #include <ctype.h>
+#define MAX_IDENT_LEN 256
 
 typedef struct SLexer {
     const char* input;
@@ -70,16 +71,19 @@ TokenType caseOperator(Lexer *l) {
 }
 
 TokenType caseIdentifier(Lexer *l) {
-    char nextChar = l->input[l->readPosition];
-    char *wholeWord = (char*) malloc(sizeof(l->input));
-    int i = 0;
+    // Allocate space for the word + null terminator
+    char *wholeWord = (char*) malloc(sizeof(char) * (MAX_IDENT_LEN + 1));
     
-    while (nextChar != ' ' && (isalnum(nextChar) || nextChar == '_')) {
-        wholeWord[i++] = l->ch;
+    int i = 0;
+
+    while (l->ch != '\0' && (isalnum(l->ch) || l->ch == '_')) {
+        if (i < MAX_IDENT_LEN) {
+            wholeWord[i++] = l->ch;
+        }
         advance(l);
     }
 
-    wholeWord[i] = '\0';
+    wholeWord[i] = '\0'; // Always null-terminate
 
     for (size_t i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
         if (strcmp(keywords[i], wholeWord) == 0) {
@@ -119,7 +123,7 @@ void lexerLoop(Lexer* l) {
 }
 
 int main() {
-    Lexer* l = createLexer("print = ");
+    Lexer* l = createLexer("print");
 
     lexerLoop(l);
 
