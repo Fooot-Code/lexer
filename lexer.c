@@ -48,20 +48,63 @@ TokenType caseOperator(Lexer *l) {
     char nextChar = peek(l);
 
     switch (l->ch) {
+        // Equality & Assignment
         case '=': 
             if (nextChar == '=') {
                 advance(l); // Consume the second '='
-                return TOKEN_EQUAL_TO;
+                return TOKEN_EQUAL;
             }
-            return TOKEN_EQUALS;
+            return TOKEN_UNKNOWN;
 
         case '!':
             if (nextChar == '=') {
                 advance(l); // Consume the '='
-                return TOKEN_NOT_EQUAL_TO;
+                return TOKEN_NOT_EQUAL;
             }
             return TOKEN_UNKNOWN;
 
+        // Comparison Operators
+        case '>':
+            if (nextChar == '=') {
+                advance(l); // Consume the '='
+                return TOKEN_GTE;
+            }
+            return TOKEN_GT;
+
+        case '<':
+            if (nextChar == '=') {
+                advance(l); // Consume the '='
+                return TOKEN_LTE;
+            }
+            return TOKEN_LT;
+
+        // Arithmetic Operators
+        case '+':
+            return TOKEN_PLUS;
+
+        case '-':
+            return TOKEN_MINUS;
+
+        case '*':
+            return TOKEN_STAR;
+
+        case '/':
+            return TOKEN_SLASH;
+
+        // Punctuation & Structural Symbols
+        case '{':
+            return TOKEN_LBRACE;
+
+        case '}':
+            return TOKEN_RBRACE;
+
+        case ':':
+            return TOKEN_COLON;
+
+        case ',':
+            return TOKEN_COMMA;
+
+        // End of File
         case '\0':
             return TOKEN_EOF;
 
@@ -69,7 +112,6 @@ TokenType caseOperator(Lexer *l) {
             return TOKEN_UNKNOWN;
     }
 }
-
 TokenType caseIdentifier(Lexer *l) {
     // Allocate space for the word + null terminator
     char *wholeWord = (char*) malloc(sizeof(char) * (MAX_IDENT_LEN + 1));
@@ -88,7 +130,7 @@ TokenType caseIdentifier(Lexer *l) {
     for (size_t i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
         if (strcmp(keywords[i], wholeWord) == 0) {
             free(wholeWord);
-            return keywordsIdentifyers[i];
+            return keywordsIdentifiers[i];
         }
     }
 
@@ -123,7 +165,9 @@ void lexerLoop(Lexer* l) {
 }
 
 int main() {
-    Lexer* l = createLexer("print");
+    char userInput[20];
+    scanf("%s", userInput);
+    Lexer* l = createLexer(userInput);
 
     lexerLoop(l);
 
