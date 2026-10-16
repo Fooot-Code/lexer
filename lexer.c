@@ -166,11 +166,15 @@ void lexerLoop(Lexer* l) {
 
 int main() {
     char userInput[20];
-    scanf("%s", userInput);
-    Lexer* l = createLexer(userInput);
+    while (*userInput != 'q') {
+        
+        scanf("%s", userInput);
+        Lexer* l = createLexer(userInput);
 
-    lexerLoop(l);
+        lexerLoop(l);   
+        free(l);
+    }
 
-    free(l);
+    
     return 0;
 }
