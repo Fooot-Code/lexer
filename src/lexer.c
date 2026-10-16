@@ -1,9 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "lexer.h" 
+#include "tokens.h" 
 #include <ctype.h>
-#define MAX_IDENT_LEN 256
+
 
 typedef struct SLexer {
     const char* input;
