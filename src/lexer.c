@@ -1,17 +1,11 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "tokens.h" 
+
 #include <ctype.h>
 
-
-typedef struct SLexer {
-    const char* input;
-    size_t inputLen;
-    size_t position;
-    size_t readPosition;
-    char ch;
-} Lexer;
+#include "lexer.h"
+#include "tokens.h" 
 
 void advance(Lexer* l) {
     if (l->readPosition >= l->inputLen) {
