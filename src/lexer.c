@@ -6,6 +6,7 @@
 
 #include "lexer.h"
 #include "tokens.h" 
+#include "helper.h"
 
 void advance(Lexer* l) {
     if (l->readPosition >= l->inputLen) {
@@ -109,7 +110,7 @@ TokenType caseOperator(Lexer *l) {
 TokenType caseIdentifier(Lexer *l) {
     // Allocate space for the word + null terminator
     char *wholeWord = (char*) malloc(sizeof(char) * (MAX_IDENT_LEN + 1));
-    
+    TokenType token;
     int i = 0;
 
     while (l->ch != '\0' && (isalnum(l->ch) || l->ch == '_')) {
@@ -119,42 +120,51 @@ TokenType caseIdentifier(Lexer *l) {
         advance(l);
     }
 
-    wholeWord[i] = '\0'; // Always null-terminate
+    wholeWord[i] = '\0';
 
+    token = caseKeyword(wholeWord);
+
+    free(wholeWord);
+    return token;
+
+}
+
+TokenType caseKeyword(char *string) {
     for (size_t i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
-        if (strcmp(keywords[i], wholeWord) == 0) {
-            free(wholeWord);
+        if (strcmp(keywords[i], string) == 0) {
             return keywordsIdentifiers[i];
         }
     }
 
-    free(wholeWord);
     return TOKEN_IDENTIFIER;
-
 }
 
-int caseNumber(Lexer* l) {
+TokenType caseNumber(Lexer *l) {
+    while (l->ch != '\0' && isdigit((unsigned char)l->ch)) {
+        advance(l);
+    }
     return TOKEN_INTEGER;
 }
 
-
-void lexerLoop(Lexer* l) {
+void lexerLoop(Lexer *l) {
     while (l->ch != '\0') {
-        TokenType token;
-
-        if (l->ch != ' ' && (isalnum(l->ch) || l->ch == '_')) {
-            token = caseIdentifier(l);
-
-        } else if (isdigit(l->ch)) {
-            token = caseNumber(l);
-            
-        } else {
-            token = caseOperator(l);
+        if (isspace((unsigned char)l->ch)) {
+            advance(l);
+            continue;
         }
 
-        
+        TokenType token;
+
+        if (isalpha((unsigned char)l->ch) || l->ch == '_') {
+            token = caseIdentifier(l);
+        } else if (isdigit((unsigned char)l->ch)) {
+            token = caseNumber(l);
+        } else {
+            token = caseOperator(l);
+            advance(l);
+        }
+
         printf("Token Type: %d\n", token);
-        advance(l);
     }
 }
 
