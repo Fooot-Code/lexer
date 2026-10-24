@@ -1,5 +1,8 @@
-#ifndef LEXER_H
-#define LEXER_H
+#ifndef TOKENS_H
+#define TOKENS_H
+
+// Definitions
+#define MAX_IDENT_LEN 256
 
 // Token Types for language syntax
 typedef enum {
