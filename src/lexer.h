@@ -11,9 +11,18 @@ typedef struct {
     char ch;
 } Lexer;
 
-void advance(Lexer *l);
-Lexer *createLexer(const char *input);
-char peek(const Lexer *l);
+
+/**
+ * @brief Tokenizes each value from the lexer's input. 
+ * TODO: Make this a proper tokenizer (take a file as input and return a file as output (?))
+ * 
+ * @param l Lexer struct instance.
+ */
 void lexerLoop(Lexer *l);
+
+
+Lexer* createLexer(const char* input);
+
+
 
 #endif
