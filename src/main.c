@@ -1,13 +1,40 @@
 #include "lexer.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include "utils.h"
 
 int main(void) {
-    char userInput[100];
+    int fromFile = 1;
+    Lexer *l;
 
-    scanf("%99s", userInput);
+    if (!fromFile) {
+        char userInput[100];
 
-    Lexer *l = createLexer(userInput);
+        scanf("%99s", userInput);
+
+        l = createLexer(userInput);
+
+    } else {
+        char* filename = "example";
+
+        long long fileSize = getFileSize(filename);
+
+        FILE *fptr;
+
+        fptr = fopen(filename, "r");
+
+        char fileString[fileSize];
+
+        fgets(fileString, fileSize, fptr);
+
+        printf("%s\n", fileString);
+
+        l = createLexer(fileString);
+
+        fclose(fptr);
+    }
+
+    
 
     lexerLoop(l);
 
