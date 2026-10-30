@@ -41,7 +41,8 @@ typedef enum {
     TOKEN_ELSE, // else
     TOKEN_OR, // or
     TOKEN_AND, // and
-    TOKEN_CHECK_ON, // check on
+    TOKEN_CHECK, // check
+    TOKEN_ON,
     TOKEN_DEFAULT, // default
     TOKEN_BREAK, // break
     TOKEN_TRUE, // true
@@ -49,6 +50,7 @@ typedef enum {
 
     // Operators and Punctuation
     TOKEN_ASSIGN,        // =
+    TOKEN_NOT_EQUAL,     // !=
     TOKEN_GTE,           // >=
     TOKEN_LTE,           // <=
     TOKEN_GT,            // >
@@ -71,20 +73,17 @@ typedef struct {
     int line;         
 } Token;
 
-// Keywords mapping array size
-#define COUNT 28
-
 // Static lookup tables for keyword identifier matching
-static const char* const keywords[COUNT] = {
-    "print", "integer", "string", "character", "float", 
-    "double", "boolean", "long", "short", "unsigned", 
-    "equals", "add", "to", "end", "beginning", 
-    "is", "equal", "if", "not", "else", 
-    "OR", "AND", "check", "on", "default", 
+static const char* const keywords[] = {
+    "print", "integer", "string", "character", "float",
+    "double", "boolean", "long", "short", "unsigned",
+    "equals", "add", "to", "end", "beginning",
+    "is", "equal", "if", "not", "else",
+    "or", "and", "check", "on", "default",
     "break", "true", "false"
 };
 
-static const TokenType keywordsIdentifiers[COUNT] = {
+static const TokenType keywordsIdentifiers[] = {
     TOKEN_PRINT, TOKEN_INTEGER, TOKEN_STRING, TOKEN_CHARACTER, TOKEN_FLOAT,
     TOKEN_DOUBLE, TOKEN_BOOLEAN, TOKEN_LONG, TOKEN_SHORT, TOKEN_UNSIGNED,
     TOKEN_EQUALS, TOKEN_ADD, TOKEN_TO, TOKEN_END, TOKEN_BEGINNING,
