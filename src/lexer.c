@@ -19,10 +19,14 @@ void lexerLoop(Lexer *l) {
         } else if (isdigit((unsigned char)l->ch)) {
             token = caseNumber(l);
         } else {
-            token = caseOperator(l);
-            advance(l);
-        }
+            if (l->ch == '\'' || l->ch == '\"') {
+                token = caseString(l);
+            } else {
+                token = caseOperator(l);
+                advance(l);
+            }
 
-        printf("Token Type: %d\n", token);
+            printf("Token Type: %d\n", token);
+        }
     }
 }

@@ -38,18 +38,29 @@ char peek(const Lexer *l) {
     return l->input[l->readPosition];
 }
 
+TokenType caseString(Lexer *l) {
+    char quote = l->ch;
+    TokenType token = quote == '\'' ? TOKEN_CHAR_LITERAL : TOKEN_STRING_LITERAL;
+
+    advance(l); // Consume the opening quote
+
+    while (l->ch != '\0' && l->ch != quote) {
+        printf("%c\n", l->ch);
+        advance(l);
+    }
+
+    if (l->ch == '\0') {
+        return TOKEN_UNKNOWN; // Unterminated literal
+    }
+
+    advance(l); // Consume the closing quote
+    return token;
+}
+
 TokenType caseOperator(Lexer *l) {
     char nextChar = peek(l);
 
     switch (l->ch) {
-        // Equality & Assignment
-        case '=': 
-            if (nextChar == '=') {
-                advance(l); // Consume the second '='
-                return TOKEN_EQUAL;
-            }
-            return TOKEN_UNKNOWN;
-
         case '!':
             if (nextChar == '=') {
                 advance(l); // Consume the '='
