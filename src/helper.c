@@ -128,6 +128,7 @@ TokenType caseIdentifier(Lexer *l) {
 
 }
 
+
 TokenType caseKeyword(char *string) {
     for (size_t i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
         if (strcmp(keywords[i], string) == 0) {
