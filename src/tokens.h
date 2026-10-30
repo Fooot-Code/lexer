@@ -11,7 +11,7 @@ typedef enum {
     TOKEN_UNKNOWN,
 
     // Identifiers and Literals
-    TOKEN_IDENTIFIER, 
+    TOKEN_IDENTIFIER, // foobar
     TOKEN_INT_LITERAL, // 5478
     TOKEN_FLOAT_LITERAL, // 54.54
     TOKEN_STRING_LITERAL, // "foobar"
@@ -39,8 +39,8 @@ typedef enum {
     TOKEN_EQUAL, // equal to
     TOKEN_IF, // if
     TOKEN_ELSE, // else
-    TOKEN_OR, // or
-    TOKEN_AND, // and
+    TOKEN_OR, // OR
+    TOKEN_AND, // AND
     TOKEN_CHECK, // check
     TOKEN_ON,
     TOKEN_DEFAULT, // default
@@ -79,7 +79,7 @@ static const char* const keywords[] = {
     "double", "boolean", "long", "short", "unsigned",
     "equals", "add", "to", "end", "beginning",
     "is", "equal", "if", "not", "else",
-    "or", "and", "check", "on", "default",
+    "OR", "AND", "check", "on", "default",
     "break", "true", "false"
 };
 
