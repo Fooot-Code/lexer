@@ -1,44 +1,53 @@
 #include "lexer.h"
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "utils.h"
 
 int main(void) {
-    int fromFile = 1;
-    Lexer *l;
+    const char *filename = "example";
+    long long fileSize = getFileSize(filename);
 
-    if (!fromFile) {
-        char userInput[100];
-
-        scanf("%99s", userInput);
-
-        l = createLexer(userInput);
-
-    } else {
-        char* filename = "example";
-
-        long long fileSize = getFileSize(filename);
-
-        FILE *fptr;
-
-        fptr = fopen(filename, "r");
-
-        char fileString[fileSize];
-
-        fgets(fileString, fileSize, fptr);
-
-        printf("%s\n", fileString);
-
-        l = createLexer(fileString);
-
-        fclose(fptr);
+    if (fileSize < 0 || (unsigned long long)fileSize >= SIZE_MAX) {
+        fprintf(stderr, "Could not get a valid size for %s\n", filename);
+        return 1;
     }
 
-    
+    FILE *fptr = fopen(filename, "r");
+    if (fptr == NULL) {
+        perror(filename);
+        return 1;
+    }
 
+    char *fileString = malloc((size_t)fileSize + 1);
+    if (fileString == NULL) {
+        perror("malloc");
+        fclose(fptr);
+        return 1;
+    }
+
+    size_t bytesRead = fread(fileString, 1, (size_t)fileSize, fptr);
+    if (bytesRead != (size_t)fileSize) {
+        fprintf(stderr, "Could not read the entire file %s\n", filename);
+        free(fileString);
+        fclose(fptr);
+        return 1;
+    }
+
+    fileString[bytesRead] = '\0';
+    fclose(fptr);
+
+    Lexer *l = createLexer(fileString);
+    if (l == NULL) {
+        fprintf(stderr, "Could not create lexer\n");
+        free(fileString);
+        return 1;
+    }
+
+    printf("%s\n", fileString);
     lexerLoop(l);
 
     free(l);
-
+    free(fileString);
     return 0;
 }
