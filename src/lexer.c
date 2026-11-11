@@ -7,7 +7,7 @@
 
 void lexerLoop(Lexer *l) {
     while (l->ch != '\0') {
-        if (isspace((unsigned char)l->ch)) {
+        if (isspace((unsigned char)l->ch) || l->ch == '(' || l->ch == ')') {
             advance(l);
             continue;
         }
@@ -26,7 +26,10 @@ void lexerLoop(Lexer *l) {
                 advance(l);
             }
 
-            printf("Token Type: %d\n", token);
+            
+        
         }
+        printf("Token Type: %d\n", token);
     }
+
 }
