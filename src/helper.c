@@ -45,7 +45,6 @@ TokenType caseString(Lexer *l) {
     advance(l); // Consume the opening quote
 
     while (l->ch != '\0' && l->ch != quote) {
-        printf("%c\n", l->ch);
         advance(l);
     }
 
