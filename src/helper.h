@@ -20,6 +20,14 @@ Lexer* createLexer(const char* input);
 void advance(Lexer* l);
 
 /**
+ * @brief Advances until end of line or string is closed.
+ * 
+ * @param l Lexer struct instance.
+ * @returns TokenType. Either string or charecter
+ */
+TokenType caseString(Lexer *l);
+
+/**
  * @brief Returns the token type for simple operators (=, !=, *, (), etc.)
  * 
  * @param l Lexer struct instance.
@@ -35,7 +43,7 @@ TokenType caseOperator(Lexer *l);
  */
 TokenType caseIdentifier(Lexer *l);
 
-/**
+/** 
  * @brief Greedily finds keyword matching the given string. Defaults to Identifier TokenType. 
  *  
  * @param string char* - String containing the word to check against keyword list.
