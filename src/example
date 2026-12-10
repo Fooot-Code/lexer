@@ -1,5 +1,5 @@
-please equals 67
+integer goodNumber equals 67
 
-if () {
-    
+is 6 equal to 7 {
+  print "Yay!"
 }

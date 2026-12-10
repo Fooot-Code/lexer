@@ -153,5 +153,5 @@ TokenType caseNumber(Lexer *l) {
     while (l->ch != '\0' && isdigit((unsigned char)l->ch)) {
         advance(l);
     }
-    return TOKEN_INTEGER;
+    return TOKEN_INT_LITERAL;
 }
