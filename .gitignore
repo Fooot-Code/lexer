@@ -1,3 +1,4 @@
 /.vscode
 /lexer.dSYM
 lexer
+build/
