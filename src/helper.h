@@ -36,7 +36,7 @@ TokenType caseString(Lexer *l);
 TokenType caseOperator(Lexer *l);
 
 /**
- * @brief Returns the token type for simple operators (=, !=, *, (), etc.)
+ * @brief Returns the token type for an identifier or a keyword (defaults as identifier unless matched with keyword).
  * 
  * @param l Lexer struct instance.
  * @returns TokenType - Identifier or Keyword matching passed word.
