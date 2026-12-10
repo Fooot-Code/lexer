@@ -90,10 +90,10 @@ TokenType caseOperator(Lexer *l) {
             return TOKEN_MINUS;
 
         case '*':
-            return TOKEN_STAR;
+            return TOKEN_MULTIPLY;
 
         case '/':
-            return TOKEN_SLASH;
+            return TOKEN_DIVIDE;
 
         // Punctuation & Structural Symbols
         case '{':

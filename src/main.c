@@ -5,7 +5,7 @@
 #include "utils.h"
 
 int main(void) {
-    const char *filename = "example";
+    const char *filename = "src/example";
     long long fileSize = getFileSize(filename);
 
     if (fileSize < 0 || (unsigned long long)fileSize >= SIZE_MAX) {
